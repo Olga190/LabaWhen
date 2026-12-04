@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DemoScreen(modifier: Modifier = Modifier) {
     var day by remember { mutableStateOf("") }
-
+    var result by remember { mutableStateOf("") }
 
     Column(
         modifier = modifier
@@ -54,7 +54,13 @@ fun DemoScreen(modifier: Modifier = Modifier) {
         OutlinedTextField(
             value = day,
             onValueChange = { day = it },
-            label = { Text("Номер дня недели") }
+            label = { Text("номер дня недели") }
         )
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = {result = ".."}){
+            Text("вывести день недели")
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(text = result, fontSize = 20.sp)
     }
 }
