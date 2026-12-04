@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
 @Composable
 fun DemoScreen(modifier: Modifier = Modifier) {
     var day by remember { mutableStateOf("") }
@@ -57,9 +58,22 @@ fun DemoScreen(modifier: Modifier = Modifier) {
             label = { Text("номер дня недели") }
         )
         Spacer(Modifier.height(16.dp))
-        Button(onClick = {result = ".."}){
+        Button(onClick = {
+            result = when (day.toIntOrNull()) {
+                1 -> "Понедельник"
+                2 -> "Вторник"
+                3 -> "Среда"
+                4 -> "Четверг"
+                5 -> "Пятница"
+                6 -> "Суббота"
+                7 -> "Воскресенье"
+                else -> "Ошибка"
+            }
+        }) {
+
             Text("вывести день недели")
         }
+
         Spacer(Modifier.height(16.dp))
         Text(text = result, fontSize = 20.sp)
     }
