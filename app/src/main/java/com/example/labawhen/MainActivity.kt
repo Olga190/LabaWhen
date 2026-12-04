@@ -78,3 +78,13 @@ fun DemoScreen(modifier: Modifier = Modifier) {
         Text(text = result, fontSize = 20.sp)
     }
 }
+
+@Preview(showSystemUi = true)
+@Composable
+fun DemoScreenPreview(){
+    LabaWhenTheme() {
+        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            DemoScreen(modifier = Modifier.padding(innerPadding))
+        }
+    }
+}
