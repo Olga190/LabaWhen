@@ -48,7 +48,7 @@ fun DemoScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(20.dp),
+            .padding(25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -59,7 +59,7 @@ fun DemoScreen(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(16.dp))
         Button(onClick = {
-            result = when (day.toIntOrNull()) {
+            result = when (day.trim().toIntOrNull()) {
                 1 -> "Понедельник"
                 2 -> "Вторник"
                 3 -> "Среда"
@@ -71,7 +71,7 @@ fun DemoScreen(modifier: Modifier = Modifier) {
             }
         }) {
 
-            Text("вывести день недели")
+            Text("вывести день недели", fontSize = 20.sp)
         }
 
         Spacer(Modifier.height(16.dp))
